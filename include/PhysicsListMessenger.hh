@@ -44,6 +44,7 @@
 #include "G4UImessenger.hh"
 #include "G4UIcmdWithAString.hh"
 #include "G4UIdirectory.hh"
+#include "G4UIcmdWithABool.hh"
 #include <memory>
 
 class PhysicsList;
@@ -61,6 +62,9 @@ public:
 private:
   PhysicsList* fPhysicsList = nullptr; // non-owning; owned by RunManager via PhysicsList
   std::unique_ptr<G4UIcmdWithAString> fListCmd;
+
+  // NOTE(SO): disable/enable multiple ionisation processes
+  G4UIcmdWithABool* fMIoniCmd{nullptr};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
